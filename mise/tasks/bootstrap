@@ -137,6 +137,39 @@ if have code; then
   done
 fi
 
+# ---- CloudCLI plugins: pinned to a commit like herdr's (a plugin runs inside the CloudCLI server, as you) ----
+# Installed the way CloudCLI's own plugin manager does it: git clone, `npm install --ignore-scripts`,
+# `npm run build` when the package declares one, into ~/.claude-code-ui/plugins/<repo>. The server
+# scans that directory on each request, so no restart. DOTFILES_CLOUDCLI_PLUGINS=false skips them.
+cloudcli_plugins=(
+  "cloudcli-ai/cloudcli-plugin-starter                  4895cd3fd33362471e739b786493aba048487bcc"
+  "cloudcli-ai/cloudcli-plugin-terminal                 6757ed0ef067cf7d8e1bf20fa0dd64b97e61889d"
+  "strykereye2/cloudcli-plugin-session-manager          1e39e886afb1e5bf8da3183b573d2f72fd261bf9"
+  "HandyS11/cloudcli-plugin-claude-usage                e831537b94140c220d03c0ca607cf4c6c5cc0c93"
+  "dongwook-chan/cloudcli-plugin-codex-usage            cba6a38ec62b1163559f43ff835f5f4d2bd53a9d"
+  "NightmareAway/cloudcli-plugin-token-cost-calculator  ccba2de5a909b47bdfe0c91a8ddac3d42afea105"
+  "notetook/cloudcli-plugin-agent-monitor               0383c34cdfd76b13548695d538027660c708c9d5"
+)
+if [[ "${DOTFILES_CLOUDCLI_PLUGINS:-true}" == "true" ]] && have git && have npm && [[ -z "${container:-}" ]]; then
+  cdir="$HOME/.claude-code-ui/plugins"; ensure_dir "$cdir"
+  for entry in "${cloudcli_plugins[@]}"; do
+    read -r source ref <<<"$entry"
+    name="${source#*/}"; dir="$cdir/$name"
+    if [[ ! -d "$dir/.git" ]]; then
+      git clone -q "https://github.com/$source" "$dir" && (cd "$dir" && git -c advice.detachedHead=false checkout -q "$ref")
+    elif [[ "$(git -C "$dir" rev-parse HEAD 2>/dev/null)" == "$ref" ]]; then
+      continue
+    else
+      git -C "$dir" fetch -q origin && git -C "$dir" -c advice.detachedHead=false checkout -q "$ref"
+    fi
+    if [[ -f "$dir/package.json" ]]; then
+      (cd "$dir" && npm install --ignore-scripts --silent >/dev/null 2>&1 \
+        && { grep -q '"build"' package.json && npm run build --silent >/dev/null 2>&1; true; }) || say "$name: npm install/build failed"
+    fi
+    changed "cloudcli plugin $source @ ${ref:0:12}"
+  done
+fi
+
 # ---- Login shell: [bootstrap.user] runs chsh without sudo, which asks a password; passwordless sudo does not ----
 if [[ "${DOTFILES_SET_DEFAULT_SHELL:-true}" == "true" ]] && zsh_bin="$(command -v zsh)"; then
   current="$(getent passwd "$(id -un)" | cut -d: -f7)"

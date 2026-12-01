@@ -49,6 +49,15 @@ is only a shorter spelling. The bootstrap script asks for sudo itself and
 carries your proxy variables through it; a hand-typed `sudo scripts/bootstrap.sh`
 would drop them before the first `curl`.
 
+## CloudCLI and its plugins
+
+`cloudcli` is a mise tool here for its browser MCP; the CloudCLI *server* (the web UI, a systemd user
+unit on the homelab node) is installed by the `homelab` repo (`make cloudcli`). Its plugins live in
+`~/.claude-code-ui/plugins` and are user data: the `bootstrap` task installs and pins them (commit,
+not tag, like the herdr plugins) — starter, terminal, session-manager, claude-usage, codex-usage,
+token-cost-calculator, agent-monitor. Edit the `cloudcli_plugins` list in `mise/tasks/bootstrap`
+to add one; `DOTFILES_CLOUDCLI_PLUGINS=false` skips them.
+
 ## Rebuilding a workstation from scratch
 
 Everything a fresh box needs comes from three places: this repo (tools, dotfiles, desktop apps), the
