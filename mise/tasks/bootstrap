@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Runs last in `mise bootstrap`: *.local seeds, Nerd Font, btop themes, fzf-git, Claude hooks, herdr, login shell, publisher unit"
+#MISE description="Runs last in `mise bootstrap`: *.local seeds, Nerd Font, btop themes, fzf-git, Claude hooks, herdr, flatpaks + VS Code extensions, login shell, publisher unit"
 source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../scripts/lib/dotfiles.sh"
 
 # ---- Local overrides: seeded once from their templates, never overwritten ----
@@ -113,6 +113,28 @@ if have herdr; then
   fi
 else
   say "herdr not installed — plugins, skill and Claude Code wiring skipped (mise install, then re-run)"
+fi
+
+# ---- Desktop apps: flatpaks from Flathub, VS Code extensions (skipped where flatpak / code are absent: containers, servers) ----
+flatpaks=(org.mozilla.firefox org.videolan.VLC com.spotify.Client com.github.PintaProject.Pinta md.obsidian.Obsidian)
+if have flatpak && [[ -z "${container:-}" ]]; then
+  if ! flatpak remotes --columns=name 2>/dev/null | grep -qx flathub; then
+    sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo; changed "flatpak remote flathub"
+  fi
+  installed="$(flatpak list --app --columns=application 2>/dev/null || true)"
+  for app in "${flatpaks[@]}"; do
+    grep -qx "$app" <<<"$installed" && continue
+    sudo flatpak install -y --noninteractive flathub "$app" >/dev/null && changed "flatpak $app"
+  done
+fi
+code_extensions=(anthropic.claude-code github.vscode-github-actions ms-azuretools.vscode-containers
+  ms-kubernetes-tools.vscode-kubernetes-tools ms-vscode-remote.remote-containers redhat.vscode-yaml)
+if have code; then
+  installed="$(code --list-extensions 2>/dev/null || true)"
+  for ext in "${code_extensions[@]}"; do
+    grep -qix "$ext" <<<"$installed" && continue
+    code --install-extension "$ext" --force >/dev/null 2>&1 && changed "vscode extension $ext"
+  done
 fi
 
 # ---- Login shell: [bootstrap.user] runs chsh without sudo, which asks a password; passwordless sudo does not ----

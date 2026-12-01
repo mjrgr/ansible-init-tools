@@ -49,6 +49,24 @@ is only a shorter spelling. The bootstrap script asks for sudo itself and
 carries your proxy variables through it; a hand-typed `sudo scripts/bootstrap.sh`
 would drop them before the first `curl`.
 
+## Rebuilding a workstation from scratch
+
+Everything a fresh box needs comes from three places: this repo (tools, dotfiles, desktop apps), the
+age keys (a password manager, never a machine) and the latest `homelab` backup archive (SSH key,
+`*.local` overrides, Claude Code config and MCP tokens, GNOME settings, small app configs).
+
+```bash
+sudo apt install -y git make                    # the only manual packages
+git clone <this-repo> && cd ansible-init-tools && make setup && exec zsh
+# age keys from the vault: ~/.config/sops/age/keys.txt (SOPS) and, for the time of the restore, the backup key
+git clone <homelab-repo> ~/Projects/homelab && cd ~/Projects/homelab
+BACKUP_AGE_KEY_FILE=~/backup.key make restore-workstation ARCHIVE=/mnt/nas/backups/homelab/<latest>.tar.age
+exec zsh && claude && gh auth login              # sign in once; everything else is back
+```
+
+Not covered, by choice: browser profiles (use Brave / Firefox sync), Rambox (snap), anything under
+`~/Downloads`.
+
 ## Included CLIs / utilities
 
 Pinned in `mise/config.toml`, installed under `~/.local/share/mise`:
@@ -76,8 +94,13 @@ applications or need root:
 
 - git, curl, wget, gnupg, unzip, zsh, fontconfig, python3, make, and the cargo build prerequisites (build-essential, pkg-config, OpenSSL headers)
 - podman (+ podman-docker for the `docker` CLI)
-- wezterm, vscode (their official repositories: the distro packages lag)
+- wezterm, vscode, Brave (their official repositories: the distro packages lag)
+- terminator, barrier (keyboard/mouse sharing), touchegg (touchpad gestures), flatpak
 - mise itself
+
+And by the `bootstrap` task, on a desktop only (skipped where `flatpak` or `code` is missing):
+Firefox, VLC, Spotify, Pinta and Obsidian from Flathub; the VS Code extensions (Claude Code,
+Kubernetes, YAML, containers, remote-containers, GitHub Actions).
 
 Codex CLI is installed from the GitHub release (`aqua:openai/codex`, tagged
 `rust-v<x.y.z>`) rather than `npm i -g @openai/codex`: the npm and pip packages

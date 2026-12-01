@@ -168,6 +168,12 @@ open-meteo-mcp-server = "2.5.2"
 "apt:podman-docker" = "latest"
 "apt:wezterm" = "latest"
 "apt:code" = "latest"
+# Desktop: browser, terminals, KVM sharing (barrier), touchpad gestures, and flatpak for the GUI apps the bootstrap task installs.
+"apt:brave-browser" = "latest"
+"apt:terminator" = "latest"
+"apt:barrier" = "latest"
+"apt:touchegg" = "latest"
+"apt:flatpak" = "latest"
 "dnf:git" = "latest"
 "dnf:curl" = "latest"
 # Real package names, not provides: `wget` and `util-linux-user` would be reinstalled every run.
@@ -188,6 +194,11 @@ open-meteo-mcp-server = "2.5.2"
 "dnf:podman-docker" = "latest"
 "dnf:wezterm" = "latest"
 "dnf:code" = "latest"
+"dnf:brave-browser" = "latest"
+"dnf:terminator" = "latest"
+"dnf:barrier" = "latest"
+"dnf:touchegg" = "latest"
+"dnf:flatpak" = "latest"
 
 [bootstrap.apt.sources.wezterm]
 uris = "https://apt.fury.io/wez/"
@@ -195,6 +206,13 @@ suites = "*"
 components = "*"
 key = "https://apt.fury.io/wez/gpg.key"
 fingerprint = "0CA603116C960BAFB2BF310BD7BA31CF90C4B319"
+
+[bootstrap.apt.sources.brave]
+uris = "https://brave-browser-apt-release.s3.brave.com/"
+suites = "stable"
+components = "main"
+key = "https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg"
+fingerprint = "DBF1A116C220B8C7164F98230686B78420038257"
 
 [bootstrap.apt.sources.vscode]
 uris = "https://packages.microsoft.com/repos/code"
@@ -219,10 +237,13 @@ content = ""
 # Per package manager, so not managed files: apt needs the debconf answer (the code
 # postinst adds its own copy of the repo), dnf needs the vscode repo (not a COPR).
 [bootstrap.hooks.pre-packages]
-description = "vscode: debconf opt-out (apt) or the repo file (dnf)"
+description = "vscode: debconf opt-out (apt) or the repo file (dnf); brave repo (dnf)"
 run = '''
 if command -v debconf-set-selections >/dev/null; then
   echo 'code code/add-microsoft-repo boolean false' | sudo debconf-set-selections
+fi
+if command -v dnf >/dev/null && [ ! -f /etc/yum.repos.d/brave-browser.repo ]; then
+  sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 fi
 if command -v dnf >/dev/null && [ ! -f /etc/yum.repos.d/vscode.repo ]; then
   printf '%s\n' '[code]' 'name=Visual Studio Code' 'baseurl=https://packages.microsoft.com/yumrepos/vscode' \
