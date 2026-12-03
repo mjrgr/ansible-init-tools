@@ -3,7 +3,7 @@ revision = 5
 requires-python = ">=3.11"
 
 [options]
-exclude-newer = "2026-11-23T14:31:44.265412768Z"
+exclude-newer = "2026-11-29T09:27:38.803899517Z"
 
 [[package]]
 name = "autopage"
@@ -452,7 +452,7 @@ wheels = [
 
 [[package]]
 name = "keystoneauth1"
-version = "5.19.0"
+version = "5.20.0"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "iso8601" },
@@ -461,9 +461,9 @@ dependencies = [
     { name = "stevedore" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/75/b4/71d5bf07636cd038dd70375e3616748c41665dd15fba492cd86d6b47cabf/keystoneauth1-5.19.0.tar.gz", hash = "sha256:c344dbe0d096a01b37e2c282f4ece5c6e96d50811da791c676ef8ef967f45133", size = 325914, upload-time = "2026-11-19T12:08:45.705Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/4e/7a661e8396d7bcd0e48d10494bd8991e2730063d9d054d8c68fde0cb6ff5/keystoneauth1-5.20.0.tar.gz", hash = "sha256:c72a66b3c8546602be8fd1de86fdee71390b4983188489cffe049ed71e28375d", size = 327578, upload-time = "2026-11-26T12:01:36.543Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/72/81/2086e102524e5a3635b79b1f618c0fbea8281c0eb70867c65f057de4447d/keystoneauth1-5.19.0-py3-none-any.whl", hash = "sha256:4dcfa141e63836d2d16edd086494cb5cb3aa92fc7f57c9ff33086e180557f638", size = 369722, upload-time = "2026-11-19T12:08:44.473Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/98/84109b26e1953eb31359a2eaf8ed34e41589e39fb3d65d8533cdc38b3a65/keystoneauth1-5.20.0-py3-none-any.whl", hash = "sha256:7e19fe0029b2afb62a5833295dac54d587d175fda9f04c6182865ad719f5f87f", size = 371006, upload-time = "2026-11-26T12:01:35.084Z" },
 ]
 
 [[package]]
@@ -499,7 +499,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "python-octaviaclient" },
-    { name = "python-openstackclient", specifier = "==10.5.0" },
+    { name = "python-openstackclient", specifier = "==10.6.0" },
 ]
 
 [[package]]
@@ -601,7 +601,7 @@ wheels = [
 
 [[package]]
 name = "openstacksdk"
-version = "4.24.0"
+version = "4.26.0"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "cryptography" },
@@ -618,9 +618,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1d/be/6444d563987a6996a82e5046cd010457bc3aa170020bc4d040ba75515a72/openstacksdk-4.24.0.tar.gz", hash = "sha256:fb551350f7dfb80a5afd9dbf4d0e7cc6fa40517da58e5dcd27ae7b2f684e7c5b", size = 1181029, upload-time = "2026-11-19T23:42:10.989Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3f/9c/dd3ea500bfbad807ccd9fe508dda83c88f0de5eac27fcb24966f6993eac8/openstacksdk-4.26.0.tar.gz", hash = "sha256:ab89b8a378af9ba74de87cf37c3f48219cdf4bf0189638a638eb0bd844888b0d", size = 1507259, upload-time = "2026-11-26T12:11:33.746Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1b/37/c0c9893d71cd6eede7dc882c241fffc9608d0f46aae601625f4141088e7f/openstacksdk-4.24.0-py3-none-any.whl", hash = "sha256:da55702625d413c11deec38071739e26c50a4ee879847e4b84f9a71c30cd6e5d", size = 2052585, upload-time = "2026-11-19T23:42:09.476Z" },
+    { url = "https://files.pythonhosted.org/packages/27/ef/6625534eff0d7e58d3409644ded7cef582879c081701a163c5f8e8c113bf/openstacksdk-4.26.0-py3-none-any.whl", hash = "sha256:e230401a4f0df3c239c7945c4abb8b5edef8059d11afb8b208b38503a20aad9e", size = 2090807, upload-time = "2026-11-26T12:11:32.232Z" },
 ]
 
 [[package]]
@@ -638,7 +638,7 @@ wheels = [
 
 [[package]]
 name = "osc-lib"
-version = "4.7.0"
+version = "4.7.1"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "cliff" },
@@ -650,9 +650,9 @@ dependencies = [
     { name = "requests" },
     { name = "stevedore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/eb/80/37ac2a46cc3ea9348ea670fd76dad72888726191f5875278a3d85034a9d8/osc_lib-4.7.0.tar.gz", hash = "sha256:5b896de12ed69fb1111d2971467d403b838d414fc27df2024fc50e8652a53f2b", size = 105896, upload-time = "2026-07-10T12:56:56.413Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/44/fb/2934f810dc7872d2c47940bd766496faf9cda0c0cdd557091b622a981839/osc_lib-4.7.1.tar.gz", hash = "sha256:7b569ab6cd96b18eb4e32654538b43249fd1b45b15aee8b9eb91694d2ffed1a4", size = 106248, upload-time = "2026-11-26T12:12:54.19Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2b/3c/adce48d55f5688d5c46d716162ab9a38794f09bc0c87a3cf32383cfa42f1/osc_lib-4.7.0-py3-none-any.whl", hash = "sha256:a6b14d8a1d9a487334925d377b2b249d5f7317eb57e53e89de3a2627fe268d6d", size = 97314, upload-time = "2026-07-10T12:56:55.13Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/10/d7b0d1e8021f03a76bab402bf1306f3bd4d0a03e18d42ad0f26fc719cf63/osc_lib-4.7.1-py3-none-any.whl", hash = "sha256:377ded1052e89260cf3436db077d1330d4722ad710f742bb5973a2d164d1d012", size = 97322, upload-time = "2026-11-26T12:12:53.236Z" },
 ]
 
 [[package]]
@@ -751,11 +751,11 @@ wheels = [
 
 [[package]]
 name = "packaging"
-version = "26.3"
+version = "26.4"
 source = { registry = "https://pypi.org/simple/" }
-sdist = { url = "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz", hash = "sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79", size = 313412, upload-time = "2026-08-04T18:15:28.737Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz", hash = "sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a", size = 355877, upload-time = "2026-11-23T21:44:11.152Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl", hash = "sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", size = 129956, upload-time = "2026-08-04T18:15:27.159Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl", hash = "sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2", size = 140049, upload-time = "2026-11-23T21:44:09.531Z" },
 ]
 
 [[package]]
@@ -772,11 +772,11 @@ wheels = [
 
 [[package]]
 name = "platformdirs"
-version = "4.14.8"
+version = "4.14.9"
 source = { registry = "https://pypi.org/simple/" }
-sdist = { url = "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz", hash = "sha256:96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b", size = 87203, upload-time = "2026-11-20T08:14:52.63Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz", hash = "sha256:c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d", size = 87729, upload-time = "2026-11-27T20:53:44.721Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5b/be/373cc7341f53bfd3acba3e5db62433fd960a45fcf73ad64a5f4d27e74910/platformdirs-4.14.8-py3-none-any.whl", hash = "sha256:1e34af590de4d978631b751eb2202f2fee4497537a17c1720b12fcf57b331392", size = 94267, upload-time = "2026-11-20T08:14:51.306Z" },
+    { url = "https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl", hash = "sha256:d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea", size = 94272, upload-time = "2026-11-27T20:53:43.511Z" },
 ]
 
 [[package]]
@@ -942,7 +942,7 @@ wheels = [
 
 [[package]]
 name = "python-openstackclient"
-version = "10.5.0"
+version = "10.6.0"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "cliff" },
@@ -956,9 +956,9 @@ dependencies = [
     { name = "requests" },
     { name = "stevedore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/71/6d547b55339323f2e1c681956baeb36559486c6dccb8b20aa9de03a5dbf5/python_openstackclient-10.5.0.tar.gz", hash = "sha256:a9c77b8d2b53a9413794daa5d60cbb4fa669af64799b704cfb96d75f2e002e8e", size = 1061432, upload-time = "2026-10-22T14:07:42.829Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/77/8f/7db6475d80e19ad8436c9a59c7cc97f369a5e882aa1310f9ac6d13577d94/python_openstackclient-10.6.0.tar.gz", hash = "sha256:abca80ab04e40c3045dcedeff55620b58ceb1a5cdb96f437be79f4add64d11b6", size = 1079914, upload-time = "2026-11-25T10:12:38.362Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/f9/fd7fc423783a9d20294c7270f8f0a49eee269e2b35c0e2783c6be6f5fa58/python_openstackclient-10.5.0-py3-none-any.whl", hash = "sha256:a31f7dfa25650bea045df42f3301677b344f2dd6cf9193d2531fe2725132685b", size = 1324069, upload-time = "2026-10-22T14:07:41.171Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/4c/f07d686c9de4ec934196eee77c8963ae1c3c16a47764c2c8a866c7e5f0dd/python_openstackclient-10.6.0-py3-none-any.whl", hash = "sha256:1b1f321820fb7a9f94f8119cd80827ab2e55da1afbff2eb8eb50f570d65f3d1c", size = 1350974, upload-time = "2026-11-25T10:12:37.058Z" },
 ]
 
 [[package]]

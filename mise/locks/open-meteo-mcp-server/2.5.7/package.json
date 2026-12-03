@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@cloudcli-ai/cloudcli": "1.37.5"
+    "open-meteo-mcp-server": "2.5.7"
   }
 }
