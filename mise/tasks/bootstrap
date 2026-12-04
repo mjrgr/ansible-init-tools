@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Runs last in `mise bootstrap`: *.local seeds, Nerd Font, btop themes, fzf-git, Claude hooks, herdr, flatpaks + VS Code extensions, login shell, publisher unit"
+#MISE description="Runs last in `mise bootstrap`: *.local seeds, Nerd Font, btop themes, fzf-git, Claude hooks, herdr, touchegg (apt), flatpaks + VS Code extensions, login shell, publisher unit"
 source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../scripts/lib/dotfiles.sh"
 
 # ---- Local overrides: seeded once from their templates, never overwritten ----
@@ -113,6 +113,12 @@ if have herdr; then
   fi
 else
   say "herdr not installed — plugins, skill and Claude Code wiring skipped (mise install, then re-run)"
+fi
+
+# ---- touchegg left the Ubuntu archive with 26.04: installed only where apt still has a candidate ----
+if have apt-get && ! dpkg-query -W -f='${Status}' touchegg 2>/dev/null | grep -q 'ok installed' \
+  && [[ "$(apt-cache policy touchegg 2>/dev/null | awk '/Candidate:/{print $2}')" =~ ^[0-9] ]]; then
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq touchegg >/dev/null; changed "apt touchegg"
 fi
 
 # ---- Desktop apps: flatpaks from Flathub, VS Code extensions (skipped where flatpak / code are absent: containers, servers) ----

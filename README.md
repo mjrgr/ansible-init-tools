@@ -90,7 +90,7 @@ Pinned in `mise/config.toml`, installed under `~/.local/share/mise`:
 - yq, jq, gh, glab
 - sops, age, certigo
 - starship, fzf, btop, lazygit, glow, gum, vhs, gitlogue
-- eza, ripgrep, fd, bat, zoxide, delta
+- eza, ripgrep, fd, bat, zoxide, navi, delta
 - neovim (LazyVim needs >= 0.11, newer than the distro package)
 - codex (OpenAI Codex CLI), claude (Claude Code), herdr (coding-agent session runtime), clauth
 - rust (the toolchain the herdr plugins are built with)
@@ -104,7 +104,7 @@ applications or need root:
 - git, curl, wget, gnupg, unzip, zsh, fontconfig, python3, make, and the cargo build prerequisites (build-essential, pkg-config, OpenSSL headers)
 - podman (+ podman-docker for the `docker` CLI)
 - wezterm, vscode, Brave (their official repositories: the distro packages lag)
-- terminator, barrier (keyboard/mouse sharing), touchegg (touchpad gestures), flatpak
+- terminator, barrier (keyboard/mouse sharing; input-leap on Fedora), touchegg (touchpad gestures; on Ubuntu by the `bootstrap` task, only where the archive still ships it: not 26.04), flatpak
 - mise itself
 
 And by the `bootstrap` task, on a desktop only (skipped where `flatpak` or `code` is missing):
