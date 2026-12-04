@@ -23,7 +23,7 @@ IMAGE="ansible-init-tools-test:${BASE_IMAGE//[:\/]/-}"
 # The runs reach github/vendor endpoints; carry the host proxy and the GitHub
 # token through (the github backend asks api.github.com for release assets).
 PASS_ENV=()
-for v in http_proxy https_proxy no_proxy HTTP_PROXY HTTPS_PROXY NO_PROXY MISE_GITHUB_TOKEN GITHUB_TOKEN DOTFILES_HERDR_PLUGINS; do
+for v in http_proxy https_proxy no_proxy HTTP_PROXY HTTPS_PROXY NO_PROXY MISE_GITHUB_TOKEN GITHUB_TOKEN DOTFILES_HERDR_PLUGINS MISE_ENV; do
   [[ -n "${!v:-}" ]] && PASS_ENV+=(-e "$v=${!v}")
 done
 BUILD_ARGS=()
@@ -90,6 +90,14 @@ case "$TARGET" in
       $BOOTSTRAP --skip tools >/tmp/r2.log 2>&1 || { tail -40 /tmp/r2.log; exit 1; }
       if grep -E "^mise [a-z ]+: (added|installed|applied|created|cloned)|^changed: " /tmp/r2.log; then echo "IDEMPOTENCE FAILED"; exit 1; fi
       echo "    idempotence OK"
+
+      if [ "${MISE_ENV:-}" = server ]; then
+        echo
+        echo "==> server profile: no desktop package"
+        gui=$(for c in wezterm code brave-browser terminator barrier input-leap touchegg flatpak; do command -v "$c" || true; done)
+        [ -z "$gui" ] || { echo "    desktop packages installed — failed:"; echo "$gui" | sed "s/^/      /"; exit 1; }
+        echo "    none installed"
+      fi
 
       echo
       echo "==> deployed layout"

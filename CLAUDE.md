@@ -14,6 +14,10 @@ par l'ancien setup.
 - `mise/config.toml` : config **globale** — l'entrée `[dotfiles]` `~/.config/mise` → `mise/` (posée par `make setup` avant même
   `mise bootstrap`), donc `[tools]`, `[env]` et les tâches s'appliquent partout. Depuis le clone sans ce lien, c'est une config projet
   (`mise trust` requis) et les chemins de locks diffèrent (voir Pièges).
+- `mise/config.server.toml` : profil headless (`env = ["server"]` dans `~/.config/mise/miserc.local.toml`, gitignoré). Redéclare
+  chaque paquet GUI avec `env = "desktop"` (jamais sélectionné) : apt n'a pas de `state = "absent"`, une clé identique dans le
+  fichier d'env remplace celle de base. Exporte `BOOTSTRAP_PROFILE=server` (garde touchegg dans la tâche). Nouveau paquet GUI →
+  aussi ici. Les sources apt restent posées (pas de condition côté mise). Banc : `MISE_ENV=server make test`.
 - `mise/mise.lock` : URLs + sha256 par outil pour `linux-x64` et `linux-arm64` (`lockfile_platforms`). Jamais édité à la main :
   `make lock` ; `make lock-audit` (offline) exige les deux plateformes avec digest (sha256, ou sha512 que `mise upgrade --bump` écrit pour
   la plateforme native), sauf backends `core:`/`cargo:` (rustup/cargo vérifient).

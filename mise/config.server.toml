@@ -1,0 +1,20 @@
+# Headless server profile: `env = ["server"]` in ~/.config/mise/miserc.local.toml, or MISE_ENV=server.
+# apt has no `state = "absent"`: a same-key entry gated on the never-selected `desktop` env makes the base one inert.
+
+[env]
+BOOTSTRAP_PROFILE = "server"
+
+[bootstrap.packages]
+"apt:wezterm" = { version = "latest", env = "desktop" }
+"apt:code" = { version = "latest", env = "desktop" }
+"apt:brave-browser" = { version = "latest", env = "desktop" }
+"apt:terminator" = { version = "latest", env = "desktop" }
+"apt:barrier" = { version = "latest", env = "desktop" }
+"apt:flatpak" = { version = "latest", env = "desktop" }
+"dnf:wezterm" = { version = "latest", env = "desktop" }
+"dnf:code" = { version = "latest", env = "desktop" }
+"dnf:brave-browser" = { version = "latest", env = "desktop" }
+"dnf:terminator" = { version = "latest", env = "desktop" }
+"dnf:input-leap" = { version = "latest", env = "desktop" }
+"dnf:touchegg" = { version = "latest", env = "desktop" }
+"dnf:flatpak" = { version = "latest", env = "desktop" }

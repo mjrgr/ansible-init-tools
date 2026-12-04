@@ -608,6 +608,24 @@ On WSL, the `herd-publish` user unit needs systemd: `systemd=true` under
 task skips the unit and says so. On a box with a history, `mise bootstrap` stops
 on a real file where a symlink should go; `--force-dotfiles` replaces it.
 
+### Headless server
+
+`mise/config.server.toml` turns the desktop packages (wezterm, VS Code, Brave,
+terminator, barrier/input-leap, touchegg, flatpak) off, and with them the
+flatpaks and VS Code extensions of the `bootstrap` task. Select it on the
+machine before the first `mise bootstrap`:
+
+```bash
+ln -sfn "$PWD/mise" ~/.config/mise
+echo 'env = ["server"]' > ~/.config/mise/miserc.local.toml   # gitignored, machine-local
+mise bootstrap --dry-run                                      # no desktop package listed
+```
+
+Limits: the wezterm/Brave/VS Code apt sources are still added (mise has no
+condition on sources), and a desktop package installed before the switch stays
+installed (apt entries cannot be declared absent). `MISE_ENV=server make test`
+runs the container bench in this profile.
+
 ## Local overrides
 
 **Nothing site-specific is versioned** — no secret, no proxy, no internal host name.

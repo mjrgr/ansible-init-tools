@@ -116,7 +116,7 @@ else
 fi
 
 # ---- touchegg left the Ubuntu archive with 26.04: installed only where apt still has a candidate ----
-if have apt-get && ! dpkg-query -W -f='${Status}' touchegg 2>/dev/null | grep -q 'ok installed' \
+if [[ ${BOOTSTRAP_PROFILE:-} != server ]] && have apt-get && ! dpkg-query -W -f='${Status}' touchegg 2>/dev/null | grep -q 'ok installed' \
   && [[ "$(apt-cache policy touchegg 2>/dev/null | awk '/Candidate:/{print $2}')" =~ ^[0-9] ]]; then
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq touchegg >/dev/null; changed "apt touchegg"
 fi
